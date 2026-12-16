@@ -1,0 +1,27 @@
+[project]
+name = "spatial-test-signal"
+version = "0.1.0"
+description = "Send pink noise or sweeps to each speaker in turn, for multichannel / spatial audio setups."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "sounddevice>=0.4.6",
+]
+
+[project.scripts]
+spatial-test = "spatial_test.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spatial_test"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
