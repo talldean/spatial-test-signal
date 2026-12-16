@@ -20,6 +20,47 @@ uv sync
 
 Then run commands with `uv run spatial-test ...`, or run `uv tool install .` to put `spatial-test` on your PATH.
 
+## Try it on any Mac (no interface needed)
+
+Run these from the repo folder, in order, to check the app on a laptop or desktop's built-in speakers. Turn the volume down first.
+
+```bash
+# What can it see?
+uv run spatial-test devices
+uv run spatial-test layouts
+
+# Print the sequence without playing anything
+uv run spatial-test play --layout stereo -s both --dry-run
+
+# Pink noise on left, then right, 3 s each
+uv run spatial-test play --layout stereo
+
+# Noise then a sweep on each side, 10 dB quieter
+uv run spatial-test play --layout stereo -s both --level -30
+
+# Step mode: Enter = next, r = repeat, b = back, q = quit
+uv run spatial-test play --layout stereo --step -d 5
+
+# The level-matching band, looping until Ctrl-C
+uv run spatial-test play --layout stereo --band 500-2000 --loop
+
+# Only the right speaker, sweep only
+uv run spatial-test play --layout stereo --only R -s sweep
+
+# Through another output, such as a monitor's speakers (part of its name from `devices`)
+uv run spatial-test play -o DELL --layout stereo
+
+# Asking for 7.1 on a 2-output device gives a clear error
+uv run spatial-test play --layout 7.1
+
+# Export a 7.1 file, check its channel layout, and open it
+uv run spatial-test export --layout 7.1 -s both --out out
+afinfo out/sequence_7.1_both.wav | grep -i layout
+open out/sequence_7.1_both.wav
+```
+
+Built-in speakers can't reproduce much below about 150 Hz, so the first second or so of each sweep may sound silent. That's the speakers, not the app.
+
 ## Day one with the UMC1820
 
 ```bash
